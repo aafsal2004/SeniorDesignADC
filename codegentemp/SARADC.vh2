@@ -2,7 +2,7 @@
 --	Conversion of SARADC.v to vh2:
 --
 --	Cypress Semiconductor - WARP Version 6.3 IR 41
---	Fri Apr 03 16:27:36 2026
+--	Fri Apr 03 20:29:28 2026
 --
 
 USE cypress.cypress.all;
@@ -338,16 +338,19 @@ TERMINAL \ADC:Net_1382\ : bit;
 TERMINAL \ADC:Net_102\ : bit;
 TERMINAL Net_24 : bit;
 TERMINAL Net_23 : bit;
+SIGNAL one : bit;
+SIGNAL zero : bit;
+SIGNAL tmpFB_0__Pin_1_net_0 : bit;
+SIGNAL tmpIO_0__Pin_1_net_0 : bit;
+TERMINAL tmpSIOVREF__Pin_1_net_0 : bit;
 SIGNAL \UART:Net_847\ : bit;
 SIGNAL \UART:clock_wire\ : bit;
 SIGNAL \UART:Net_22\ : bit;
 SIGNAL \UART:Net_23\ : bit;
-SIGNAL one : bit;
 SIGNAL \UART:tx_wire\ : bit;
 SIGNAL \UART:tmpFB_0__tx_net_0\ : bit;
 SIGNAL \UART:tmpIO_0__tx_net_0\ : bit;
 TERMINAL \UART:tmpSIOVREF__tx_net_0\ : bit;
-SIGNAL zero : bit;
 SIGNAL \UART:Net_1172\ : bit;
 SIGNAL \UART:tmpIO_0__rx_net_0\ : bit;
 TERMINAL \UART:tmpSIOVREF__rx_net_0\ : bit;
@@ -1453,12 +1456,38 @@ zero <=  ('0') ;
 		is_net_join=>'0')
 	PORT MAP(signal1=>Net_24,
 		signal2=>Net_23);
-vRef_1:cy_vref_v1_0
-	GENERIC MAP(guid=>"6E0C5DC9-D531-4D01-9B49-536487FE4A82",
-		name=>"Bandgap Reference",
-		autoenable=>'1',
-		ignoresleep=>'0')
-	PORT MAP(vout=>Net_27);
+Pin_1:cy_mxs40_gpio_v1_0
+	GENERIC MAP(cy_registers=>"",
+		width=>1,
+		sio_grp_cnt=>0,
+		id=>"0113321b-4a37-46f6-8407-2f8646c68756",
+		drive_mode=>"0",
+		ibuf_enabled=>"0",
+		init_dr_st=>"1",
+		input_sync=>"0",
+		intr_mode=>"0",
+		io_voltage=>"",
+		output_conn=>"0",
+		oe_conn=>"0",
+		output_sync=>"0",
+		oe_sync=>"0",
+		drive_strength=>"0",
+		max_frequency=>"100",
+		output_current_cap=>"8",
+		i2c_mode=>"0",
+		pin_aliases=>"",
+		pin_mode=>"A",
+		slew_rate=>"0",
+		vtrip=>"0",
+		use_annotation=>"0",
+		hotswap_needed=>"0")
+	PORT MAP(oe=>(one),
+		y=>(zero),
+		fb=>(tmpFB_0__Pin_1_net_0),
+		analog=>Net_27,
+		io=>(tmpIO_0__Pin_1_net_0),
+		annotation=>(open),
+		siovref=>(tmpSIOVREF__Pin_1_net_0));
 \UART:SCBCLK\:cy_clock_v1_0
 	GENERIC MAP(cy_registers=>"",
 		id=>"722dbb35-f870-43f5-aebb-56e06aefcd45/b68e5b9d-7828-482d-a282-930f990e3b3e",

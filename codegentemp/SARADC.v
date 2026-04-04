@@ -1,6 +1,6 @@
 // ======================================================================
 // SARADC.v generated from TopDesign.cysch
-// 04/03/2026 at 16:27
+// 04/03/2026 at 20:29
 // This file is auto generated. ANY EDITS YOU MAKE MAY BE LOST WHEN THIS FILE IS REGENERATED!!!
 // ======================================================================
 
@@ -1771,13 +1771,41 @@ module top ;
         .vagnd(Net_24),
         .vinPlus_0(Net_27));
 
+	wire [0:0] tmpFB_0__Pin_1_net;
+	wire [0:0] tmpIO_0__Pin_1_net;
+	electrical [0:0] tmpSIOVREF__Pin_1_net;
 
-	cy_vref_v1_0
-		#(.guid("6E0C5DC9-D531-4D01-9B49-536487FE4A82"),
-		  .name("Bandgap Reference"),
-		  .autoenable(1))
-		vRef_1
-		 (.vout(Net_27));
+	cy_mxs40_gpio_v1_0
+		#(.id("0113321b-4a37-46f6-8407-2f8646c68756"),
+		  .width(1),
+		  .sio_grp_cnt(0),
+		  .drive_mode("0"),
+		  .ibuf_enabled("0"),
+		  .init_dr_st("1"),
+		  .input_sync("0"),
+		  .intr_mode("0"),
+		  .io_voltage(""),
+		  .output_conn("0"),
+		  .oe_conn("0"),
+		  .output_sync("0"),
+		  .oe_sync("0"),
+		  .drive_strength("0"),
+		  .max_frequency("100"),
+		  .i2c_mode("0"),
+		  .output_current_cap("8"),
+		  .pin_aliases(""),
+		  .pin_mode("A"),
+		  .slew_rate("0"),
+		  .vtrip("0"),
+		  .use_annotation("0"),
+		  .hotswap_needed("0"))
+		Pin_1
+		 (.oe({1'b1}),
+		  .y({1'b0}),
+		  .fb({tmpFB_0__Pin_1_net[0:0]}),
+		  .analog({Net_27}),
+		  .io({tmpIO_0__Pin_1_net[0:0]}),
+		  .siovref(tmpSIOVREF__Pin_1_net));
 
 
     SCB_UART_PDL_v2_0_1 UART (
