@@ -9,6 +9,10 @@
 #include "project.h"
 #include <stdio.h>
 
+#define VOLT_THRESH 2500
+#define LED_ON 1
+#define LED_OFF 0
+
 int main(void)
 {
     __enable_irq(); /* Enable global interrupts. */
@@ -27,6 +31,12 @@ int main(void)
         float volts = Cy_SAR_CountsTo_Volts(SAR, 0, value);
         int mv = (int)(volts * 1000);
 
+        if (mv >= VOLT_THRESH) {
+            Cy_GPIO_Write(Red_LED_PORT, Red_LED_NUM, LED_ON);
+        }
+        else {
+            Cy_GPIO_Write(Red_LED_PORT, Red_LED_NUM, LED_OFF);
+        }
         char buf[16];
         sprintf(buf, "%d mV\r\n", mv);  // %d handles negatives correctly
         UART_PutString("Voltage: ");
